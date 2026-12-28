@@ -8,15 +8,14 @@
     </div>
     <div class="mr-4 flex items-center gap-2 lg:mr-0">
     {{- if ne site.Params.darkMode false }}
-      <button type="button" data-theme-toggle class="cursor-pointer p-2 text-gray-700 transition hover:text-gray-700/75 dark:text-gray-300 dark:hover:text-gray-300/75">
+      <button type="button" data-theme-toggle aria-pressed="false" class="cursor-pointer p-2 text-gray-700 transition hover:text-gray-700/75 dark:text-gray-300 dark:hover:text-gray-300/75">
         <span class="sr-only">{{ T "toggleDarkMode" }}</span>
-        <span class="dark:hidden">{{ partial "utils/icon" (dict "name" "moon" "attributes" "height=22") }}</span>
-        <span class="hidden dark:inline">{{ partial "utils/icon" (dict "name" "sun" "attributes" "height=22") }}</span>
+        {{ partial "controls/theme-icons.html" . }}
       </button>
     {{- end }}
     {{- if hugo.IsMultilingual }}
       {{- range .Translations }}
-      <a href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}" title="{{ .Language.Label }}" class="block py-2.5 text-gray-700 dark:text-gray-300 transition hover:text-gray-700/75 dark:hover:text-gray-300/75">
+      <a data-language-switch href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}" title="{{ .Language.Label }}" class="block py-2.5 text-gray-700 dark:text-gray-300 transition hover:text-gray-700/75 dark:hover:text-gray-300/75">
         <span class="sr-only">{{ .Language.Label }}</span>
         {{ partial "utils/icon" (dict "name" "language" "attributes" "height=24") }}
       </a>

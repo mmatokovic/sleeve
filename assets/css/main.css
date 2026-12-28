@@ -46,6 +46,58 @@
 }
 
 @layer components {
+  .sleeve-theme-icons {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    vertical-align: middle;
+  }
+
+  .sleeve-theme-icons > span {
+    display: grid;
+    place-items: center;
+    grid-area: 1 / 1;
+  }
+
+  .sleeve-theme-icons [data-theme-icon="moon"],
+  .dark .sleeve-theme-icons [data-theme-icon="sun"] {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+
+  .sleeve-theme-icons [data-theme-icon="sun"] {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.8);
+  }
+
+  .dark .sleeve-theme-icons [data-theme-icon="moon"] {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.8);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sleeve-theme-icons > span {
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .sleeve-theme-icons,
+    [data-language-switch] svg {
+      transition: transform 160ms ease;
+    }
+
+    @media (hover: hover) {
+      [data-language-switch]:hover svg {
+        transform: rotate(-10deg);
+      }
+    }
+
+    [data-theme-toggle]:active .sleeve-theme-icons,
+    [data-language-switch]:active svg {
+      transform: scale(0.95);
+    }
+  }
+
   #TableOfContents {
     @apply py-8;
 
