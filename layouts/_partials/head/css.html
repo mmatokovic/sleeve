@@ -1,10 +1,14 @@
 {{ with resources.Get "css/main.css" }}
   {{ $opts := dict "minify" (not hugo.IsDevelopment) }}
   {{ with . | css.TailwindCSS $opts }}
+    {{ $css := . }}
+    {{ if and site.Params.pageTransitions (not site.Params.turbo) }}
+      {{ $css = slice $css (resources.Get "css/view-transitions.css") | resources.Concat "css/main-transitions.css" }}
+    {{ end }}
     {{ if hugo.IsDevelopment }}
-      <link rel="stylesheet" href="{{ .RelPermalink }}">
+      <link rel="stylesheet" href="{{ $css.RelPermalink }}">
     {{ else }}
-      {{ with . | fingerprint }}
+      {{ with $css | fingerprint }}
         <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
       {{ end }}
     {{ end }}

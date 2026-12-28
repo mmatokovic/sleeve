@@ -1,0 +1,4 @@
+/* Opt in to native same-origin document transitions. */
+@view-transition {
+  navigation: auto;
+}

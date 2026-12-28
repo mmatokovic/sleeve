@@ -6,7 +6,7 @@ Live site: [misli.mmatokovic.dev](https://misli.mmatokovic.dev)
 
 ## Features
 
-- Light and dark mode that follows the system setting, with a toggle that remembers the visitor's choice
+- Light and dark mode with a remembered preference, subtle SVG control transitions and reduced-motion support
 - Multilingual: every theme string is translated (English and Croatian included)
 - Responsive WebP images with `srcset`, generated from page bundle images
 - Standalone images get a tiny blurred placeholder and open in a lightbox with keyboard, swipe and previous/next navigation
@@ -109,6 +109,7 @@ titleCaseStyle = 'firstupper'      # recommended for non-English sites
   description = 'Shown in search results and link previews'
   intro = 'One line under the home page heading. Markdown allowed.'
   turbo = true                     # instant page navigation
+  pageTransitions = false          # native same-origin crossfades when Turbo is disabled
   darkMode = true                  # set to false to remove the toggle
   favicon = 'favicon.ico'          # paths relative to static/
   appleTouchIcon = 'apple-touch-icon.png'
@@ -128,7 +129,7 @@ titleCaseStyle = 'firstupper'      # recommended for non-English sites
     action = ''                    # or a form backend URL, e.g. Formspree
 ```
 
-On a multilingual site, put `description` and `intro` under `[languages.<code>.params]`.
+On a multilingual site, put `description` and `intro` under `[languages.<code>.params]`. The theme and language icons animate with CSS only and respect `prefers-reduced-motion`. If `pageTransitions = true` and Turbo is disabled, supporting browsers also crossfade same-origin document navigation. Other browsers navigate normally.
 
 ### Taxonomies
 
