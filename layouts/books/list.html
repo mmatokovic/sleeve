@@ -33,6 +33,11 @@
         </li>
         {{ end }}
       </ul>
+      {{ if gt .Paginator.TotalPages 1 }}
+      <div class="my-16">
+        {{ partial "pagination" . }}
+      </div>
+      {{ end }}
     </div>
     <div>
       <aside class="sticky top-4 hidden lg:block">
