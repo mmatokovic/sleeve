@@ -1,0 +1,34 @@
+name: Build
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+
+      - name: Install minimum supported Hugo
+        run: |
+          HUGO_VERSION=$(sed -n "s/^ *min = '\(.*\)'/\1/p" hugo.toml)
+          BASE="https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}"
+          DEB="hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          curl -fsSL -o "$DEB" "$BASE/$DEB"
+          curl -fsSL "$BASE/hugo_${HUGO_VERSION}_checksums.txt" | grep " $DEB\$" | sha256sum -c -
+          sudo dpkg -i "$DEB"
+
+      - name: Build example and verify pagination
+        run: python3 .github/scripts/test_pagination.py
