@@ -213,6 +213,21 @@ minimum supported Hugo version and the pinned current release with real
 browser interactions on a bilingual, local example site. Tests use local book
 fixtures rather than relying on the remote feed.
 
+## Releases
+
+Update the version in `package.json` on the main branch. After the build passes, create and push a matching version tag:
+
+```sh
+git switch main
+git pull --ff-only
+git tag v1.3.0
+git push origin v1.3.0
+```
+
+The build workflow checks the tagged commit before publishing a GitHub release
+with generated notes. Only version tags matching the package version and
+pointing to a commit on the main branch are accepted. No npm package is published.
+
 ## License
 
 [MIT](LICENSE) © Mislav Matoković
