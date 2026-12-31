@@ -2,49 +2,49 @@
 {{- with site.Params.logo }}{{ $logo = absURL . }}{{ end }}
 
 {{- if .IsHome }}
-  {{- $schema := dict
-    "@context" "https://schema.org"
-    "@type" "WebSite"
-    "name" site.Title
-    "url" site.Home.Permalink
-    "inLanguage" site.Language.Locale
-  }}
-  {{- with site.Params.description }}{{ $schema = merge $schema (dict "description" .) }}{{ end }}
-  {{- with $logo }}{{ $schema = merge $schema (dict "thumbnailUrl" .) }}{{ end }}
-  {{- with site.Params.license.url }}{{ $schema = merge $schema (dict "license" .) }}{{ end }}
+	{{- $schema := dict
+		"@context" "https://schema.org"
+		"@type" "WebSite"
+		"name" site.Title
+		"url" site.Home.Permalink
+		"inLanguage" site.Language.Locale
+	}}
+	{{- with site.Params.description }}{{ $schema = merge $schema (dict "description" .) }}{{ end }}
+	{{- with $logo }}{{ $schema = merge $schema (dict "thumbnailUrl" .) }}{{ end }}
+	{{- with site.Params.license.url }}{{ $schema = merge $schema (dict "license" .) }}{{ end }}
 <script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
 
 {{- else if .IsPage }}
-  {{- $rfc3339 := "2006-01-02T15:04:05Z07:00" }}
-  {{- $author := dict "@type" "Person" "name" (or .Params.author site.Params.author.name) }}
-  {{- $publisher := dict "@type" "Organization" "name" site.Title "url" site.Home.Permalink }}
-  {{- with $logo }}
-    {{- $publisher = merge $publisher (dict "logo" (dict "@type" "ImageObject" "url" .)) }}
-  {{- end }}
+	{{- $rfc3339 := "2006-01-02T15:04:05Z07:00" }}
+	{{- $author := dict "@type" "Person" "name" (or .Params.author site.Params.author.name) }}
+	{{- $publisher := dict "@type" "Organization" "name" site.Title "url" site.Home.Permalink }}
+	{{- with $logo }}
+		{{- $publisher = merge $publisher (dict "logo" (dict "@type" "ImageObject" "url" .)) }}
+	{{- end }}
 
-  {{- $images := slice }}
-  {{- range .Params.images }}{{ $images = $images | append (absURL .) }}{{ end }}
-  {{- with .Params.thumbnail }}
-    {{- with $.Resources.Get . }}{{ $images = $images | append (.Resize (printf "%dx webp" (int (math.Min .Width 1200)))).Permalink }}{{ end }}
-  {{- end }}
+	{{- $images := slice }}
+	{{- range .Params.images }}{{ $images = $images | append (absURL .) }}{{ end }}
+	{{- with .Params.thumbnail }}
+		{{- with $.Resources.Get . }}{{ $images = $images | append (.Resize (printf "%dx webp" (int (math.Min .Width 1200)))).Permalink }}{{ end }}
+	{{- end }}
 
-  {{- $schema := dict
-    "@context" "https://schema.org"
-    "@type" "BlogPosting"
-    "articleSection" .Section
-    "headline" .Title
-    "description" (or .Description (.Summary | plainify | htmlUnescape))
-    "inLanguage" site.Language.Locale
-    "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
-    "url" .Permalink
-    "author" $author
-    "publisher" $publisher
-    "datePublished" (.PublishDate.Format $rfc3339)
-    "dateModified" (.Lastmod.Format $rfc3339)
-    "wordCount" .WordCount
-  }}
-  {{- with $images }}{{ $schema = merge $schema (dict "image" .) }}{{ end }}
-  {{- with .Params.tags }}{{ $schema = merge $schema (dict "keywords" .) }}{{ end }}
-  {{- with site.Params.copyrightYear }}{{ $schema = merge $schema (dict "copyrightYear" .) }}{{ end }}
+	{{- $schema := dict
+		"@context" "https://schema.org"
+		"@type" "BlogPosting"
+		"articleSection" .Section
+		"headline" .Title
+		"description" (or .Description (.Summary | plainify | htmlUnescape))
+		"inLanguage" site.Language.Locale
+		"mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+		"url" .Permalink
+		"author" $author
+		"publisher" $publisher
+		"datePublished" (.PublishDate.Format $rfc3339)
+		"dateModified" (.Lastmod.Format $rfc3339)
+		"wordCount" .WordCount
+	}}
+	{{- with $images }}{{ $schema = merge $schema (dict "image" .) }}{{ end }}
+	{{- with .Params.tags }}{{ $schema = merge $schema (dict "keywords" .) }}{{ end }}
+	{{- with site.Params.copyrightYear }}{{ $schema = merge $schema (dict "copyrightYear" .) }}{{ end }}
 <script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
 {{- end }}

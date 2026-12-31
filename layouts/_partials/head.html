@@ -1,74 +1,74 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{- if not hugo.IsProduction }}
-<meta name="robots" content="noindex">
+	<meta name="robots" content="noindex">
 {{- end }}
 {{- if ne site.Params.darkMode false }}
-{{- with resources.Get "js/theme-init.js" | js.Build (dict "minify" true) | fingerprint }}
+	{{- with resources.Get "js/theme-init.js" | js.Build (dict "minify" true) | fingerprint }}
 <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous"></script>
-{{- end }}
+	{{- end }}
 {{- end }}
 {{ hugo.Generator }}
 <title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ site.Title }}</title>
 {{- $description := .Description }}
 {{- if and (not $description) .IsPage }}
-  {{- $description = .Summary | plainify | htmlUnescape | strings.TrimSpace | truncate 160 }}
+	{{- $description = .Summary | plainify | htmlUnescape | strings.TrimSpace | truncate 160 }}
 {{- end }}
 <meta name="description" content="{{ or $description site.Params.description }}">
 <meta name="author" content="{{ or .Params.author site.Params.author.name }}">
 {{- with .Params.keywords }}
-<meta name="keywords" content="{{ delimit . ", " }}">
+	<meta name="keywords" content="{{ delimit . ", " }}">
 {{- end }}
 <link rel="canonical" href="{{ .Permalink }}">
 {{- with site.Params.favicon }}
-<link rel="icon" href="{{ . | relURL }}">
+	<link rel="icon" href="{{ . | relURL }}">
 {{- end }}
 {{- with site.Params.appleTouchIcon }}
-<link rel="apple-touch-icon" href="{{ . | relURL }}">
+	<link rel="apple-touch-icon" href="{{ . | relURL }}">
 {{- end }}
 {{- with site.Params.manifest }}
-<link rel="manifest" href="{{ . | relURL }}">
+	<link rel="manifest" href="{{ . | relURL }}">
 {{- end }}
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
 {{- if site.Params.turbo }}
-<meta name="view-transition" content="same-origin">
+	<meta name="view-transition" content="same-origin">
 {{- end }}
 {{- range .AllTranslations }}
-<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
+	<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
 {{- end }}
 {{- with index .AllTranslations 0 }}
-<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+	<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
 {{- end }}
 {{- $shareImage := "" }}
 {{- if not .Params.images }}
-  {{- with .Params.thumbnail }}
-    {{- with $.Resources.Get . }}
-      {{- $shareImage = .Process "fill 1200x630 jpg" }}
-    {{- end }}
-  {{- end }}
+	{{- with .Params.thumbnail }}
+		{{- with $.Resources.Get . }}
+			{{- $shareImage = .Process "fill 1200x630 jpg" }}
+		{{- end }}
+	{{- end }}
 {{- end }}
 {{- if .Params.images }}
-{{ partial "twitter_cards.html" . }}
+	{{ partial "twitter_cards.html" . }}
 {{- else }}
-<meta name="twitter:card" content="{{ if $shareImage }}summary_large_image{{ else }}summary{{ end }}">
-<meta name="twitter:title" content="{{ .Title | default site.Title }}">
-<meta name="twitter:description" content="{{ or $description site.Params.description }}">
+	<meta name="twitter:card" content="{{ if $shareImage }}summary_large_image{{ else }}summary{{ end }}">
+	<meta name="twitter:title" content="{{ .Title | default site.Title }}">
+	<meta name="twitter:description" content="{{ or $description site.Params.description }}">
 {{- end }}
 {{ partial "opengraph.html" . }}
 {{- with $shareImage }}
-<meta property="og:image" content="{{ .Permalink }}">
-<meta property="og:image:width" content="{{ .Width }}">
-<meta property="og:image:height" content="{{ .Height }}">
-<meta name="twitter:image" content="{{ .Permalink }}">
+	<meta property="og:image" content="{{ .Permalink }}">
+	<meta property="og:image:width" content="{{ .Width }}">
+	<meta property="og:image:height" content="{{ .Height }}">
+	<meta name="twitter:image" content="{{ .Permalink }}">
 {{- end }}
 {{ partial "analytics" . }}
 {{ partial "head/site_schema" . }}
 {{ with (templates.Defer (dict "key" "global")) }}
-  {{ partial "head/css" . }}
+	{{ partial "head/css" . }}
 {{ end }}
 {{ partial "head/js" . }}
 {{ partialCached "jslibs/turbo/script-src" "-" }}
 {{- with site.Home.OutputFormats.Get "rss" }}
-  {{ printf `<link rel=%q type=%q href=%q title=%q>` .Rel .MediaType.Type .Permalink site.Title | safeHTML }}
+	{{ printf `<link rel=%q type=%q href=%q title=%q>` .Rel .MediaType.Type .Permalink site.Title | safeHTML }}
 {{- end }}

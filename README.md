@@ -195,6 +195,24 @@ npm install
 hugo server
 ```
 
+## Development checks
+
+With Node.js 24 and Hugo installed, run the same checks as CI:
+
+```sh
+npm ci --prefix .github/qa
+.github/qa/node_modules/.bin/markdownlint-cli2
+.github/qa/node_modules/.bin/cspell lint --no-progress
+.github/qa/node_modules/.bin/playwright install chromium --only-shell
+python3 .github/scripts/test_pagination.py --browser
+```
+
+Install [gotmplfmt](https://github.com/gohugoio/gotmplfmt) v0.5.0 and run
+`gotmplfmt -w layouts` before committing a template change. CI checks the
+minimum supported Hugo version and the pinned current release with real
+browser interactions on a bilingual, local example site. Tests use local book
+fixtures rather than relying on the remote feed.
+
 ## License
 
 [MIT](LICENSE) © Mislav Matoković

@@ -1,36 +1,36 @@
 {{ define "main" }}
 <section>
-  <div class="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-8">
-    <div class="lg:col-span-2">
-      <ul class="mt-8 grid grid-cols-2 gap-12 lg:grid-cols-3">
-        {{ range .Paginator.Pages }}
-        <li>
-          <a href="{{ .RelPermalink }}" class="group block overflow-hidden rounded-xs">
-            {{ with .Resources.GetMatch "cover.*" }}
-            <img
-              src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}"
-              alt="{{ with .Params.alt }}{{ . }}{{ end }}" loading="lazy" decoding="async"
-              class="h-55 w-full object-cover transition duration-500 group-hover:scale-105 sm:h-62.5"
-            />
-            {{ end }}
-            <div class="relative bg-white dark:bg-gray-900 pt-3">
-              <h3 class="text-gray-900 dark:text-gray-100 font-medium group-hover:underline group-hover:underline-offset-4">
-                {{ .Title }}
-              </h3>
-              <p class="text-xs text-gray-700 dark:text-gray-300">
-                {{ partial "author" .}}
-              </p>
-            </div>
-          </a>
-        </li>
-        {{ end }}
-      </ul>
-      {{ if gt .Paginator.TotalPages 1 }}
-      <div class="my-16">
-        {{ partial "pagination" . }}
-      </div>
-      {{ end }}
-    </div>
-  </div>
+	<div class="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-8">
+		<div class="lg:col-span-2">
+			<ul class="mt-8 grid grid-cols-2 gap-12 lg:grid-cols-3">
+				{{ range .Paginator.Pages }}
+					<li>
+						<a href="{{ .RelPermalink }}" class="group block overflow-hidden rounded-xs">
+							{{ with .Resources.GetMatch "cover.*" }}
+								<img
+									src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}"
+									alt="{{ with .Params.alt }}{{ . }}{{ end }}" loading="lazy" decoding="async"
+									class="h-55 w-full object-cover transition duration-500 group-hover:scale-105 sm:h-62.5"
+								/>
+							{{ end }}
+							<div class="relative bg-white dark:bg-gray-900 pt-3">
+								<h3 class="text-gray-900 dark:text-gray-100 font-medium group-hover:underline group-hover:underline-offset-4">
+									{{ .Title }}
+								</h3>
+								<p class="text-xs text-gray-700 dark:text-gray-300">
+									{{ partial "author" . }}
+								</p>
+							</div>
+						</a>
+					</li>
+				{{ end }}
+			</ul>
+			{{ if gt .Paginator.TotalPages 1 }}
+				<div class="my-16">
+					{{ partial "pagination" . }}
+				</div>
+			{{ end }}
+		</div>
+	</div>
 </section>
 {{ end }}

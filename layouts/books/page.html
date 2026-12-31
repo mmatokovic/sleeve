@@ -1,53 +1,53 @@
 {{ define "main" }}
 <section>
-  <div class="grid grid-cols-1 gap-4 md:grid-cols-4 md:items-center md:gap-8 mb-2.5">
-    <div class="md:col-span-1">
-      {{ with .Resources.GetMatch "cover.*" }}
-      <div class="max-w-lg md:max-w-none">
-        <img
-          src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ with .Params.alt }}{{ . }}{{ end }}" fetchpriority="high"
-          class="rounded-lg mx-auto"
-        />
-      </div>
-      {{ end }}
-    </div>
-    <div class="md:col-span-3">
-      <div class="flow-root">
-        <dl class="-my-3 divide-y divide-gray-100 dark:divide-gray-800 text-sm">
-          <div class="grid grid-cols-1 gap-1 py-3 sm:grid-cols-3 sm:gap-4">
-            <dt class="font-medium text-gray-900 dark:text-gray-100">Title</dt>
-            <dd class="text-gray-700 dark:text-gray-300 sm:col-span-2">{{ .Title }}</dd>
-          </div>
-          <div class="grid grid-cols-1 gap-1 py-3 sm:grid-cols-3 sm:gap-4">
-            <dt class="font-medium text-gray-900 dark:text-gray-100">Author</dt>
-            <dd class="text-gray-700 dark:text-gray-300 sm:col-span-2">{{ .Params.author }}</dd>
-          </div>
-          <div class="grid grid-cols-1 gap-1 py-3 sm:grid-cols-3 sm:gap-4">
-            <dt class="font-medium text-gray-900 dark:text-gray-100">ISBN</dt>
-            <dd class="text-gray-700 dark:text-gray-300 sm:col-span-2">{{ .Params.isbn }}</dd>
-          </div>
-          <div class="grid grid-cols-1 gap-1 py-3 sm:grid-cols-3 sm:gap-4">
-            <dt class="font-medium text-gray-900 dark:text-gray-100">Rating</dt>
-            <dd class="text-gray-700 dark:text-gray-300 sm:col-span-2">{{ .Params.rating }}</dd>
-          </div>
-          <div class="grid grid-cols-1 gap-1 py-3 sm:grid-cols-3 sm:gap-4">
-            <dt class="font-medium text-gray-900 dark:text-gray-100">Review date</dt>
-            <dd class="text-gray-700 dark:text-gray-300 sm:col-span-2">{{ .Date | time.Format ":date_long" }}</dd>
-          </div>
-          <div class="grid grid-cols-1 gap-1 py-3 sm:grid-cols-3 sm:gap-4">
-            <dt class="font-medium text-gray-900 dark:text-gray-100">Genres</dt>
-            <dd class="flex flex-wrap gap-2 text-xs text-gray-500 dark:text-gray-400 sm:col-span-2">
-              {{- range .GetTerms "genres" }}
-              <a href="{{ .RelPermalink }}" class="font-medium underline hover:text-gray-700 dark:hover:text-gray-200">{{ .LinkTitle }}</a>
-              {{- end }}
-            </dd>
-          </div>
-        </dl>
-      </div>
-    </div>
-  </div>
-  <article class="prose dark:prose-invert lg:prose-xl max-w-none prose-img:mx-auto text-pretty">
-    {{ .Content }}
-  </article>
+	<div class="grid grid-cols-1 gap-4 md:grid-cols-4 md:items-center md:gap-8 mb-2.5">
+		<div class="md:col-span-1">
+			{{ with .Resources.GetMatch "cover.*" }}
+				<div class="max-w-lg md:max-w-none">
+					<img
+						src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ with .Params.alt }}{{ . }}{{ end }}" fetchpriority="high"
+						class="rounded-lg mx-auto"
+					/>
+				</div>
+			{{ end }}
+		</div>
+		<div class="md:col-span-3">
+			<div class="flow-root">
+				<dl class="-my-3 divide-y divide-gray-100 dark:divide-gray-800 text-sm">
+					<div class="grid grid-cols-1 gap-1 py-3 sm:grid-cols-3 sm:gap-4">
+						<dt class="font-medium text-gray-900 dark:text-gray-100">Title</dt>
+						<dd class="text-gray-700 dark:text-gray-300 sm:col-span-2">{{ .Title }}</dd>
+					</div>
+					<div class="grid grid-cols-1 gap-1 py-3 sm:grid-cols-3 sm:gap-4">
+						<dt class="font-medium text-gray-900 dark:text-gray-100">Author</dt>
+						<dd class="text-gray-700 dark:text-gray-300 sm:col-span-2">{{ .Params.author }}</dd>
+					</div>
+					<div class="grid grid-cols-1 gap-1 py-3 sm:grid-cols-3 sm:gap-4">
+						<dt class="font-medium text-gray-900 dark:text-gray-100">ISBN</dt>
+						<dd class="text-gray-700 dark:text-gray-300 sm:col-span-2">{{ .Params.isbn }}</dd>
+					</div>
+					<div class="grid grid-cols-1 gap-1 py-3 sm:grid-cols-3 sm:gap-4">
+						<dt class="font-medium text-gray-900 dark:text-gray-100">Rating</dt>
+						<dd class="text-gray-700 dark:text-gray-300 sm:col-span-2">{{ .Params.rating }}</dd>
+					</div>
+					<div class="grid grid-cols-1 gap-1 py-3 sm:grid-cols-3 sm:gap-4">
+						<dt class="font-medium text-gray-900 dark:text-gray-100">Review date</dt>
+						<dd class="text-gray-700 dark:text-gray-300 sm:col-span-2">{{ .Date | time.Format ":date_long" }}</dd>
+					</div>
+					<div class="grid grid-cols-1 gap-1 py-3 sm:grid-cols-3 sm:gap-4">
+						<dt class="font-medium text-gray-900 dark:text-gray-100">Genres</dt>
+						<dd class="flex flex-wrap gap-2 text-xs text-gray-500 dark:text-gray-400 sm:col-span-2">
+							{{- range .GetTerms "genres" }}
+								<a href="{{ .RelPermalink }}" class="font-medium underline hover:text-gray-700 dark:hover:text-gray-200">{{ .LinkTitle }}</a>
+							{{- end }}
+						</dd>
+					</div>
+				</dl>
+			</div>
+		</div>
+	</div>
+	<article class="prose dark:prose-invert lg:prose-xl max-w-none prose-img:mx-auto text-pretty">
+		{{ .Content }}
+	</article>
 </section>
 {{ end }}

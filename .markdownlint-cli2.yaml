@@ -1,0 +1,10 @@
+globs:
+  - README.md
+  - exampleSite/content/**/*.md
+config:
+  MD013: false # Prose lines and code examples should remain readable in their original form.
+  MD041:
+    front_matter_title: '^title\s*=\s*.+$'
+  MD010:
+    code_blocks: false # Go examples use gofmt's tabs.
+  MD028: false # Separate Hugo alert blockquotes require a blank line.

@@ -1,6 +1,12 @@
-"""Build the example site against local book fixtures, not a remote feed."""
+"""Build the example site against local fixtures, not a remote book feed."""
 
 from html.parser import HTMLParser
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import os
+import re
+import sys
+from threading import Thread
 from pathlib import Path
 import shutil
 import subprocess
@@ -58,19 +64,71 @@ def main():
                 encoding="utf-8",
             )
 
+        # Exercise the bilingual, cross-page controls without changing the shipped demo.
+        config = site / "hugo.toml"
+        with config.open("a", encoding="utf-8") as file:
+            file.write("""
+[languages.en]
+  locale = 'en'
+  label = 'English'
+  weight = 1
+[languages.hr]
+  locale = 'hr'
+  label = 'Hrvatski'
+  weight = 2
+""")
+        (site / "content/_index.hr.md").write_text(
+            "+++\ntitle = 'Početna'\n+++\n", encoding="utf-8"
+        )
+        with (site / "content/about.md").open("a", encoding="utf-8") as file:
+            file.write("\n[External example](https://example.net/)\n")
+        for number in range(1, 10):
+            (site / f"content/posts/fixture-{number}.md").write_text(
+                f"+++\ntitle = 'Fixture {number}'\ndate = 2026-02-01\n+++\nTest fixture.\n",
+                encoding="utf-8",
+            )
+        (site / "content/posts/accented.md").write_text(
+            "+++\ntitle = 'Čarobni đurđevak'\ndate = 2026-01-01\n+++\nTest fixture.\n",
+            encoding="utf-8",
+        )
+
         for command in (
             ["hugo", "mod", "npm", "pack"],
             ["npm", "install", "--no-audit", "--no-fund"],
-            ["hugo", "--gc", "--minify", "--panicOnWarning"],
+            ["hugo", "--gc", "--panicOnWarning", "--baseURL", "http://127.0.0.1/"],
         ):
             subprocess.run(command, cwd=site, check=True)
 
         public = site / "public"
+        about = (public / "about/index.html").read_text(encoding="utf-8")
+        external = re.search(r'<a href="https://example.net/"[^>]*>(.*?)</a>', about, re.S)
+        assert external and external.group(1).endswith("</svg>"), (
+            "External link icon must not introduce trailing whitespace"
+        )
+        subprocess.run(["hugo", "--gc", "--minify", "--panicOnWarning",
+                        "--baseURL", "http://127.0.0.1/"], cwd=site, check=True)
         verify(public, "books")
         verify(public, "genres/fiction")
         short = Links(public / "genres/short/index.html")
         assert not any(link.get("rel") in ("next", "prev") for link in short.links)
-        print("Book and genre pagination passed.")
+        verify(public, "posts")
+        print("Book, genre and post pagination passed.")
+        if "--browser" in sys.argv:
+            handler = partial(SimpleHTTPRequestHandler, directory=public)
+            with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+                thread = Thread(target=server.serve_forever, daemon=True)
+                thread.start()
+                try:
+                    qa = ROOT / ".github/qa"
+                    env = dict(os.environ, SLEEVE_TEST_ORIGIN=f"http://127.0.0.1:{server.server_port}")
+                    subprocess.run(
+                        ["node", str(qa / "node_modules/@playwright/test/cli.js"),
+                         "test", "--workers=1"],
+                        cwd=qa, env=env, check=True,
+                    )
+                finally:
+                    server.shutdown()
+                    thread.join()
 
 
 if __name__ == "__main__":
