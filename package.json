@@ -1,15 +1,15 @@
 {
   "name": "sleeve",
-  "version": "1.0.0",
+  "version": "1.3.0",
   "description": "My personal Hugo theme.",
   "license": "MIT",
   "author": "Mislav Matoković <me@mmatokovic.dev>",
   "repository": "github:mmatokovic/sleeve",
   "devDependencies": {
     "@hotwired/turbo": "^8.0.23",
-    "@tailwindcss/cli": "^4.3.3",
+    "@tailwindcss/cli": "^4.3.5",
     "@tailwindcss/forms": "^0.5.11",
     "@tailwindcss/typography": "^0.5.20",
-    "tailwindcss": "^4.3.3"
+    "tailwindcss": "^4.3.5"
   }
 }

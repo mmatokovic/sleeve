@@ -13,3 +13,6 @@ trim_trailing_whitespace = false
 
 [layouts/_markup/render-link.html]
 insert_final_newline = false
+
+[layouts/**]
+indent_style = tab

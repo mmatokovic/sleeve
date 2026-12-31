@@ -1,7 +1,7 @@
 {{- with try (transform.ToMath .Inner (dict "displayMode" true)) }}
-  {{- with .Err }}
-    {{- errorf "Unable to render math in %s: %s" $.Position . }}
-  {{- else }}
-<div{{ with $.Attributes.class }} class="{{ . }}"{{ end }}>{{ .Value }}</div>
-  {{- end }}
+	{{- with .Err }}
+		{{- errorf "Unable to render math in %s: %s" $.Position . }}
+	{{- else }}
+		<div{{ with $.Attributes.class }} class="{{ . }}"{{ end }}>{{ .Value }}</div>
+	{{- end }}
 {{- end }}

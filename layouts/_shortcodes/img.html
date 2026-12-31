@@ -1,20 +1,20 @@
 {{- with $.Get 0 }}
-  {{- with $i := $.Page.Resources.Get . }}
-    {{- with $spec := $.Get 1 }}
-      {{- with $i.Process . }}
-        {{- $caption := $.Inner | default $spec }}
-        {{- $alt := $.Get 2 | default ($.Inner | plainify) }}
-        <figure class="my-8 bg-gray-200/80 dark:bg-gray-700/80 p-1">
-          <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $alt }}" loading="lazy" decoding="async" class="h-auto w-auto max-w-full">
-          <figcaption><small>{{ $caption }}</small></figcaption>
-        </figure>
-      {{- end }}
-    {{- else }}
-      {{- errorf "The %q shortcode requires a positional parameter (1) containing the image processing specification. See %s" $.Name $.Position }}
-    {{- end }}
-  {{- else }}
-    {{- errorf "The %q shortcode was unable to find %q. See %s" $.Name . $.Position }}
-  {{- end }}
+	{{- with $i := $.Page.Resources.Get . }}
+		{{- with $spec := $.Get 1 }}
+			{{- with $i.Process . }}
+				{{- $caption := $.Inner | default $spec }}
+				{{- $alt := $.Get 2 | default ($.Inner | plainify) }}
+				<figure class="my-8 bg-gray-200/80 dark:bg-gray-700/80 p-1">
+					<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $alt }}" loading="lazy" decoding="async" class="h-auto w-auto max-w-full">
+					<figcaption><small>{{ $caption }}</small></figcaption>
+				</figure>
+			{{- end }}
+		{{- else }}
+			{{- errorf "The %q shortcode requires a positional parameter (1) containing the image processing specification. See %s" $.Name $.Position }}
+		{{- end }}
+	{{- else }}
+		{{- errorf "The %q shortcode was unable to find %q. See %s" $.Name . $.Position }}
+	{{- end }}
 {{- else }}
-  {{- errorf "The %q shortcode requires a positional parameter (0) indicating the image path, relative to the current page. See %s" $.Name $.Position }}
+	{{- errorf "The %q shortcode requires a positional parameter (0) indicating the image path, relative to the current page. See %s" $.Name $.Position }}
 {{- end }}

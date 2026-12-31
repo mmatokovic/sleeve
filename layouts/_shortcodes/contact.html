@@ -1,47 +1,47 @@
 {{- $input := "mt-1 w-full rounded-md border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-sm text-gray-700 dark:text-gray-300 shadow-xs" }}
 {{- $label := "block text-sm font-medium text-gray-700 dark:text-gray-300" }}
 <section data-turbo-temporary class="not-prose">
-  <div>
-    {{- $contact := site.Params.contact }}
-    {{- $netlify := eq $contact.provider "netlify" }}
-    {{- $action := $contact.action }}
-    {{- if and $netlify (not $action) }}
-      {{- with site.GetPage "/thanks" }}{{ $action = .RelPermalink }}{{ end }}
-    {{- end }}
-    <form name="contact-form" id="contact-form" data-turbo="false" method="post" accept-charset="UTF-8" class="grid grid-cols-6 gap-6"
-      {{- with $action }} action="{{ . }}"{{ end }}
-      {{- if $netlify }} data-netlify="true" netlify-honeypot="bot-field"{{ end }}>
-      {{- if $netlify }}
-      <input type="hidden" name="form-name" value="contact-form">
-      {{- end }}
-      <p class="hidden" aria-hidden="true">
-        <label>Don’t fill this out: <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label>
-      </p>
-      <div class="col-span-6 sm:col-span-3">
-        <label for="contact-email" class="{{ $label }}">{{ T "contactEmail" }}</label>
-        <input type="email" id="contact-email" name="email" required autocomplete="email" placeholder="info@example.com" class="{{ $input }}">
-      </div>
-      <div class="col-span-6 sm:col-span-3">
-        <label for="contact-phone" class="{{ $label }}">{{ T "contactPhone" }}</label>
-        <input type="tel" id="contact-phone" name="phone" autocomplete="tel" class="{{ $input }}">
-      </div>
-      <div class="col-span-6">
-        <label for="contact-name" class="{{ $label }}">{{ T "contactName" }}</label>
-        <input type="text" id="contact-name" name="name" required autocomplete="name" class="{{ $input }}">
-      </div>
-      <div class="col-span-6">
-        <label for="contact-message" class="{{ $label }}">{{ T "contactMessage" }}</label>
-        <textarea id="contact-message" name="message" required rows="8" class="{{ $input }} field-sizing-content min-h-40 p-3"></textarea>
-      </div>
-      <div class="col-span-6 flex items-center">
-        <input type="checkbox" id="contact-marketing" name="marketing_accept" value="yes" class="size-5 rounded-md border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-red-500 shadow-xs">
-        <label for="contact-marketing" class="ms-2 text-sm text-gray-700 dark:text-gray-300">{{ T "contactMarketing" }}</label>
-      </div>
-      <div class="col-span-6">
-        <button type="submit" class="inline-block w-full cursor-pointer rounded-lg bg-blue-600 px-5 py-3 font-medium text-blue-50 shadow-md ring ring-blue-600 inset-shadow-sm inset-shadow-white/20 inset-ring inset-ring-white/15 hover:bg-blue-600/75 sm:w-auto">
-          {{ T "contactSend" }}
-        </button>
-      </div>
-    </form>
-  </div>
+	<div>
+		{{- $contact := site.Params.contact }}
+		{{- $netlify := eq $contact.provider "netlify" }}
+		{{- $action := $contact.action }}
+		{{- if and $netlify (not $action) }}
+			{{- with site.GetPage "/thanks" }}{{ $action = .RelPermalink }}{{ end }}
+		{{- end }}
+		<form name="contact-form" id="contact-form" data-turbo="false" method="post" accept-charset="UTF-8" class="grid grid-cols-6 gap-6"
+			{{- with $action }} action="{{ . }}"{{ end }}
+			{{- if $netlify }} data-netlify="true" netlify-honeypot="bot-field"{{ end }}>
+			{{- if $netlify }}
+				<input type="hidden" name="form-name" value="contact-form">
+			{{- end }}
+			<p class="hidden" aria-hidden="true">
+				<label>Don’t fill this out: <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label>
+			</p>
+			<div class="col-span-6 sm:col-span-3">
+				<label for="contact-email" class="{{ $label }}">{{ T "contactEmail" }}</label>
+				<input type="email" id="contact-email" name="email" required autocomplete="email" placeholder="info@example.com" class="{{ $input }}">
+			</div>
+			<div class="col-span-6 sm:col-span-3">
+				<label for="contact-phone" class="{{ $label }}">{{ T "contactPhone" }}</label>
+				<input type="tel" id="contact-phone" name="phone" autocomplete="tel" class="{{ $input }}">
+			</div>
+			<div class="col-span-6">
+				<label for="contact-name" class="{{ $label }}">{{ T "contactName" }}</label>
+				<input type="text" id="contact-name" name="name" required autocomplete="name" class="{{ $input }}">
+			</div>
+			<div class="col-span-6">
+				<label for="contact-message" class="{{ $label }}">{{ T "contactMessage" }}</label>
+				<textarea id="contact-message" name="message" required rows="8" class="{{ $input }} field-sizing-content min-h-40 p-3"></textarea>
+			</div>
+			<div class="col-span-6 flex items-center">
+				<input type="checkbox" id="contact-marketing" name="marketing_accept" value="yes" class="size-5 rounded-md border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-red-500 shadow-xs">
+				<label for="contact-marketing" class="ms-2 text-sm text-gray-700 dark:text-gray-300">{{ T "contactMarketing" }}</label>
+			</div>
+			<div class="col-span-6">
+				<button type="submit" class="inline-block w-full cursor-pointer rounded-lg bg-blue-600 px-5 py-3 font-medium text-blue-50 shadow-md ring ring-blue-600 inset-shadow-sm inset-shadow-white/20 inset-ring inset-ring-white/15 hover:bg-blue-600/75 sm:w-auto">
+					{{ T "contactSend" }}
+				</button>
+			</div>
+		</form>
+	</div>
 </section>

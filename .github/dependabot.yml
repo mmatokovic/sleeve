@@ -7,3 +7,10 @@ updates:
     groups:
       npm:
         patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /.github/qa
+    schedule:
+      interval: monthly
+    groups:
+      qa:
+        patterns: ["*"]

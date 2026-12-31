@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  build:
+  lint:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -17,18 +17,65 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
 
-      - name: Install minimum supported Hugo
+      - name: Install locked quality tooling
+        run: npm ci --prefix .github/qa --no-audit --no-fund
+
+      - name: Markdown and heading structure
+        run: .github/qa/node_modules/.bin/markdownlint-cli2
+
+      - name: English and Croatian spelling
+        run: .github/qa/node_modules/.bin/cspell lint --no-progress
+
+      - name: Check Go template formatting
         run: |
-          HUGO_VERSION=$(sed -n "s/^ *min = '\(.*\)'/\1/p" hugo.toml)
+          VERSION=0.5.0
+          BASE="https://github.com/gohugoio/gotmplfmt/releases/download/v${VERSION}"
+          ARCHIVE="gotmplfmt_${VERSION}_linux-amd64.tar.gz"
+          curl -fsSL -o "$RUNNER_TEMP/$ARCHIVE" "$BASE/$ARCHIVE"
+          echo "da94a672f226d8e7d50caaf202457cee55d17b095232edaf240a010f0d78a61f  $RUNNER_TEMP/$ARCHIVE" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/$ARCHIVE" -C "$RUNNER_TEMP" gotmplfmt
+          "$RUNNER_TEMP/gotmplfmt" -d layouts > "$RUNNER_TEMP/gotmplfmt.diff"
+          cat "$RUNNER_TEMP/gotmplfmt.diff"
+          test ! -s "$RUNNER_TEMP/gotmplfmt.diff"
+
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        hugo: [minimum, '0.173.2']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+
+      - name: Install Hugo
+        env:
+          REQUESTED_VERSION: ${{ matrix.hugo }}
+        run: |
+          HUGO_VERSION="$REQUESTED_VERSION"
+          if [ "$HUGO_VERSION" = minimum ]; then
+            HUGO_VERSION=$(sed -n "s/^ *min = '\(.*\)'/\1/p" hugo.toml)
+          fi
           BASE="https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}"
           DEB="hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
           curl -fsSL -o "$DEB" "$BASE/$DEB"
           curl -fsSL "$BASE/hugo_${HUGO_VERSION}_checksums.txt" | grep " $DEB\$" | sha256sum -c -
           sudo dpkg -i "$DEB"
 
-      - name: Build example and verify pagination
-        run: python3 .github/scripts/test_pagination.py
+      - name: Install locked browser testing tools
+        run: |
+          npm ci --prefix .github/qa --no-audit --no-fund
+          .github/qa/node_modules/.bin/playwright install --with-deps chromium --only-shell
+
+      - name: Build example and verify controls
+        run: python3 .github/scripts/test_pagination.py --browser

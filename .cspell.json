@@ -1,0 +1,47 @@
+{
+  "version": "0.2",
+  "language": "en-GB",
+  "files": [
+    "README.md",
+    "exampleSite/content/**/*.md",
+    "i18n/*.toml"
+  ],
+  "import": [
+    "./.github/qa/node_modules/@cspell/dict-hr-hr/cspell-ext.json"
+  ],
+  "languageSettings": [
+    {
+      "languageId": "*",
+      "locale": "*",
+      "filename": "i18n/hr.toml",
+      "language": "hr",
+      "dictionaries": [
+        "hr-hr"
+      ]
+    }
+  ],
+  "ignoreRegExpList": [
+    "^\\s*\\[\\w+\\]$",
+    "\\{\\{[^}]*\\}\\}"
+  ],
+  "words": [
+    "cachebusters",
+    "firstupper",
+    "Formspree",
+    "Goldmark",
+    "gotmplfmt",
+    "Hugo",
+    "hugoautogen",
+    "janedoe",
+    "lightbox",
+    "MathML",
+    "Matoković",
+    "mmatokovic",
+    "Netlify",
+    "notwatching",
+    "passthrough",
+    "Println",
+    "Tailwind",
+    "WebP"
+  ]
+}
